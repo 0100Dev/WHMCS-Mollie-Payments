@@ -5,6 +5,7 @@
  *
  */
 require_once __DIR__ . '/../../../init.php';
+require_once __DIR__ . '/whmcs_psr_preload.php';
 require_once __DIR__ . '/vendor/autoload.php';
 
 $whmcs->load_function('gateway');
