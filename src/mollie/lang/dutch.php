@@ -24,3 +24,4 @@ $_GATEWAYLANG['payWithKbc'] = 'Betaal met KBC/CBC-betaalknop';
 $_GATEWAYLANG['payWithPrzelewy24'] = 'Betaal met Przelewy24';
 $_GATEWAYLANG['payWithApplepay'] = 'Betaal met Apple Pay';
 $_GATEWAYLANG['payWith'] = 'Betaal met Mollie';
+$_GATEWAYLANG['payNow'] = 'Nu betalen';
