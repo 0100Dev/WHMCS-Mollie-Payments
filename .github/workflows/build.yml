@@ -1,0 +1,52 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to build and attach the zip to
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  zip:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG || github.ref }}
+
+      - name: Install dependencies
+        run: |
+          composer validate --strict --no-check-publish
+          composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
+      - name: Build zip
+        run: |
+          mkdir -p dist/WHMCS-Mollie-Payments
+          cp -r src README.md LICENSE dist/WHMCS-Mollie-Payments/
+          cd dist
+          zip -qr -X WHMCS-Mollie-Payments.zip WHMCS-Mollie-Payments
+          unzip -l WHMCS-Mollie-Payments.zip | tail -1
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: dist/WHMCS-Mollie-Payments.zip
+          archive: false
+
+      - name: Attach zip to the release
+        if: env.TAG != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" dist/WHMCS-Mollie-Payments.zip --clobber --repo "$GITHUB_REPOSITORY"

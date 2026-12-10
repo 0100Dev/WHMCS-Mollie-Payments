@@ -1,4 +1,5 @@
 {
+  "license": "MIT",
   "require": {
     "php": "^7.2|^8.0",
     "mollie/mollie-api-php": "^2.80"
