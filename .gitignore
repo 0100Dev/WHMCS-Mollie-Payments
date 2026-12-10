@@ -1,2 +1,4 @@
 .idea/
 src/mollie/vendor/
+whmcs-dev.local.conf
+.phpunit.result.cache

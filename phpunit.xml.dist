@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Run with `whmcs-dev test` (https://gitlab.com/0100Dev/whmcs-setup): the bootstrap that boots WHMCS comes from the whmcs-dev image. -->
+<phpunit colors="true" beStrictAboutOutputDuringTests="true">
+    <testsuites>
+        <testsuite name="mollie">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

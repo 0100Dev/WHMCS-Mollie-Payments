@@ -18,5 +18,5 @@ function mollieklarna_devapp_config()
 
 function mollieklarna_devapp_link($params)
 {
-    return mollie_link($params, \Mollie\Api\Types\PaymentMethod::KLARNA);
+    return mollie_link($params, \Mollie\Api\Types\PaymentMethod::KLARNA_ONE);
 }

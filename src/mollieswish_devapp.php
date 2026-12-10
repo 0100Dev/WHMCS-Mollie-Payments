@@ -18,5 +18,5 @@ function mollieswish_devapp_config()
 
 function mollieswish_devapp_link($params)
 {
-    return mollie_link($params, \Mollie\Api\Types\PaymentMethod::SWISH);
+    return mollie_link($params, 'swish');
 }

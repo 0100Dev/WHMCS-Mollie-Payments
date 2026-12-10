@@ -1,8 +1,13 @@
 {
+  "license": "MIT",
   "require": {
-    "mollie/mollie-api-php": "^3.7"
+    "php": "^7.2|^8.0",
+    "mollie/mollie-api-php": "^2.80"
   },
   "config": {
-    "vendor-dir": "src/mollie/vendor"
+    "vendor-dir": "src/mollie/vendor",
+    "platform": {
+      "php": "7.2.5"
+    }
   }
 }
