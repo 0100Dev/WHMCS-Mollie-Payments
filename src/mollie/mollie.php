@@ -20,13 +20,16 @@ function mollie_config()
     );
 }
 
-function mollie_client($apiKey)
-{
-    // Explicit adapter: without it the client uses the Guzzle that WHMCS ships, which differs per release.
-    $mollie = new MollieApiClient(new CurlMollieHttpAdapter());
-    $mollie->setApiKey($apiKey);
+// A hook may define mollie_client first; the development WHMCS does (tests/dev/mollie-client.php).
+if (!function_exists('mollie_client')) {
+    function mollie_client($apiKey)
+    {
+        // Explicit adapter: without it the client uses the Guzzle that WHMCS ships, which differs per release.
+        $mollie = new MollieApiClient(new CurlMollieHttpAdapter());
+        $mollie->setApiKey($apiKey);
 
-    return $mollie;
+        return $mollie;
+    }
 }
 
 function mollie_language(array $params)
